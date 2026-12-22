@@ -371,17 +371,15 @@ configuration logic with the selected literal values.
 
 =head2 find_distribution_root(__PACKAGE__)
 
-Load the named module if necessary, then search its parent directories for
-F<MANIFEST>, F<Build.PL>, or F<Makefile.PL>. If the module cannot be loaded,
-start at the current working directory. Return the first matching directory;
-throw an exception if no distribution root is found.
+Locate the named module's file on @INC without loading or executing it,
+then search its parent directories for F<MANIFEST>, F<Build.PL>, or
+F<Makefile.PL>. If the module is not installed, start at the current
+working directory. Return the first matching directory; throw an exception
+if no distribution root is found.
 
-The current-working-directory fallback applies only when the named module is
-not installed. Errors raised while compiling or initializing an installed
-module are propagated.
-
-C<$module_name> is required. Loading a module can execute its compile-time
-code.
+C<$module_name> is required. The file is located with
+L<Module::Path|Module::Path>, so no compile-time code of the named module
+runs.
 
 =head2 prompt_cfg_file_changed($src_file, $dst_file, $prompt_function)
 
