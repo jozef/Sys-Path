@@ -52,6 +52,11 @@ DESCRIPTION
     configuration-file installation. Module::Build::SysPath integrates these
     methods with Module::Build.
 
+COMMAND LINE
+    "syspath.pl docdir" prints the key and configured path separated by a
+    tab. Use "syspath.pl docdir/meon-web/" to print only the expanded path,
+    with "meon-web/" appended to the configured documentation directory.
+
 BUILD TIME CONFIGURATION
         PERL_MM_USE_DEFAULT=1 perl Build.PL \
             --sp-prefix=/usr/local \

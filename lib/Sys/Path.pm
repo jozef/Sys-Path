@@ -3,7 +3,7 @@ package Sys::Path;
 use warnings;
 use strict;
 
-our $VERSION = '0.17';
+our $VERSION = '0.18';
 
 use File::Spec;
 use Text::Diff 'diff';
@@ -210,6 +210,12 @@ this Sys::Path installation.
 The module also provides helper methods for distribution builds and
 configuration-file installation. L<Module::Build::SysPath> integrates these
 methods with L<Module::Build>.
+
+=head1 COMMAND LINE
+
+C<syspath.pl docdir> prints the key and configured path separated by a tab.
+Use C<syspath.pl docdir/meon-web/> to print only the expanded path, with
+C<meon-web/> appended to the configured documentation directory.
 
 =head1 BUILD TIME CONFIGURATION
 
